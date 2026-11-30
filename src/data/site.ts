@@ -98,13 +98,13 @@ const months = [
 export const visibleBirthdays = 5;
 export const birthdays = [
 	{ name: "Maurits Vonhogen", month: 11, day: 27 },
-	{ name: "Julius Broekhof", month: 3, day: 5 },
+	{ name: "Julius Broekhof", month: 5, day: 5 },
 	{ name: "Olivier Rijsman", month: 7, day: 9 },
 	{ name: "Mats Deckers", month: 5, day: 27 },
 	{ name: "Yannick Kremers", month: 11, day: 7 },
 	{ name: "Gabriel Te Slaa", month: 10, day: 24 },
 	{ name: "Rein Bakker", month: 10, day: 29 },
-	{ name: "Herman Skledar", month: 12, day: 12 },
+	{ name: "Herman Skledar", month: 9, day: 12 },
 	{ name: "Machiel van Velden", month: 5, day: 18 },
 	{ name: "Koen Holst", month: 9, day: 14 },
 	{ name: "FLoris van Diepen", month: 3, day: 12 },
