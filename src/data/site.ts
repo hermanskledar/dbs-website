@@ -1,7 +1,7 @@
 export const site = {
 	name: "Die Blauwe Schuite",
 	motto: "Numerus Stultorum Infinitus Est",
-	mottoNl: "Het getal der dwazen is oneindig",
+	mottoNl: "Het aantal dwazen is oneindig",
 	kind: "Herendispuut",
 	association: "T.S.C. St. Olof",
 	associationUrl: "https://olof.nl",
