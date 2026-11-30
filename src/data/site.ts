@@ -53,11 +53,11 @@ export const board = [
 		focus: "center 20%",
 	},
 	{
-		name: "Faas Jongbloed",
+		name: "Gabriel Te slaa",
 		office: "Gelaghmeester",
 		role: "Penningmeester",
-		since: 2025,
-		photo: "/images/leden/faas.jpg",
+		since: 2024,
+		photo: undefined,
 		focus: "center 18%",
 	},
 ] as const;
