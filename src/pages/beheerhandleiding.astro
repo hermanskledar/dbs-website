@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/PageIntro.astro";
+---
+
+<Base title="Beheerhandleiding" description="Interne handleiding voor het bijwerken van de website van Die Blauwe Schuite." noIndex={true}>
+  <PageIntro kicker="Alleen voor de bemanning" title="De website bijhouden" lede="Een praktische handleiding voor bestuursleden en opvolgers. Je hoeft niet te kunnen programmeren: volg de stappen rustig en controleer je wijzigingen voordat je ze publiceert." />
+  <section class="section">
+    <div class="wrap">
+      <div class="prose" style="max-width: 52rem;">
+        <p class="kicker">Eerst even dit</p>
+        <h2>Hoe werkt deze website?</h2>
+        <p>De website heeft op dit moment geen apart beheerpaneel waarin je formulieren invult. De teksten, leden, bestuursleden en verjaardagen staan in één gegevensbestand in GitHub. Foto's staan in een aparte map. Je past de bronbestanden dus aan via GitHub.</p>
+        <div class="panel" style="border-left: 4px solid var(--navy); margin: 1.5rem 0;"><strong>Belangrijk:</strong> deze pagina staat niet in het menu en wordt niet door zoekmachines geïndexeerd. Dat is geen wachtwoordbeveiliging: iemand met de rechtstreekse link kan de pagina nog steeds openen. Deel de link daarom alleen met mensen die de website beheren.</div>
+        <h2>1. Inloggen en de juiste bestanden vinden</h2>
+        <ol>
+          <li>Ga naar <a href="https://github.com/hermanskledar/dbs-website" target="_blank" rel="noopener noreferrer">de GitHub-repository van de website</a> en log in met je GitHub-account.</li>
+          <li>Open de map <code>src</code>, daarna <code>data</code>, en klik op <code>site.ts</code>.</li>
+          <li>Klik op het potloodje (Edit this file) om het bestand aan te passen.</li>
+          <li>Maak je wijziging en controleer spelling, komma's, aanhalingstekens en haakjes.</li>
+          <li>Klik op <strong>Commit changes</strong>. Schrijf kort op wat je hebt aangepast, bijvoorbeeld “Nieuw lid toegevoegd”. Bevestig daarna de wijziging.</li>
+        </ol>
+        <p>Een commit is simpelweg een opgeslagen wijziging met een korte omschrijving. Je kunt later terugzien wat er is veranderd.</p>
+        <h2>2. Een lid toevoegen</h2>
+        <p>Alle leden staan in <code>src/data/site.ts</code>. Zoek naar <code>export const members = [</code>. Iedere regel tussen de vierkante haken is één lid.</p>
+        <p>Voeg een nieuwe regel toe binnen de lijst. Bijvoorbeeld:</p>
+        <pre><code>&#123; name: "Voornaam Achternaam", since: 2026, photo: undefined, focus: "center" &#125;,</code></pre>
+        <ul>
+          <li><code>name</code>: de naam zoals die op de website moet verschijnen.</li>
+          <li><code>since</code>: het jaar waarin iemand lid is geworden.</li>
+          <li><code>photo</code>: laat <code>undefined</code> staan als er nog geen foto is.</li>
+          <li><code>focus</code>: laat voorlopig <code>"center"</code> staan. Dit bepaalt welk deel van een portret zichtbaar is.</li>
+        </ul>
+        <p>Zet de nieuwe regel vóór de afsluitende <code>] as const;</code>. Laat de komma aan het einde van de regel staan. De website sorteert leden niet automatisch op lichting; zet de nieuwe regel op de gewenste plek.</p>
+        <h2>3. Een ledenfoto toevoegen of vervangen</h2>
+        <ol>
+          <li>Maak de foto bij voorkeur vierkant of staand en geef het bestand een eenvoudige naam, bijvoorbeeld <code>voornaam-achternaam.jpg</code>.</li>
+          <li>Open in GitHub de map <code>public/images/leden</code>.</li>
+          <li>Kies <strong>Add file</strong> en daarna <strong>Upload files</strong>. Sleep de foto naar het uploadvenster en commit de wijziging.</li>
+          <li>Ga terug naar <code>src/data/site.ts</code> en zet bij het juiste lid het fotopad.</li>
+        </ol>
+        <pre><code>photo: "/images/leden/voornaam-achternaam.jpg"</code></pre>
+        <p>Gebruik exact dezelfde hoofdletters en bestandsnaam als bij het uploaden. Vervang je een foto, upload dan het nieuwe bestand en pas zo nodig het pad aan. Verwijder een oude foto pas als je zeker weet dat geen ander onderdeel die gebruikt.</p>
+        <h2>4. Een lid aanpassen of verwijderen</h2>
+        <p>Zoek de regel van het lid in de lijst <code>members</code>. Verander de naam, het jaar of het fotopad rechtstreeks op die regel. Wil je iemand verwijderen, haal dan alleen de volledige regel van dat lid weg. Controleer dat de komma's rond de overgebleven regels kloppen.</p>
+        <h2>5. Het bestuur aanpassen</h2>
+        <p>Zoek in hetzelfde bestand naar <code>export const board = [</code>. Elk blok is één bestuurslid. Pas de gegevens aan:</p>
+        <ul>
+          <li><code>name</code>: naam van het bestuurslid.</li>
+          <li><code>office</code>: dispuutstitel, bijvoorbeeld Vaermeester.</li>
+          <li><code>role</code>: gewone functienaam, bijvoorbeeld Voorzitter.</li>
+          <li><code>since</code>: jaar waarin die persoon lid is geworden.</li>
+          <li><code>photo</code>: fotopad, of <code>undefined</code> zonder foto.</li>
+        </ul>
+        <p>Wil je een bestuurslid vervangen, pas dan het bestaande blok aan. Houd de bestuursfuncties en hun volgorde goed in de gaten.</p>
+        <h2>6. Verjaardagen aanpassen</h2>
+        <p>Zoek naar <code>export const birthdays = [</code>. Elke regel bevat een naam, maand en dag. Januari is 1, februari 2, enzovoort. Bijvoorbeeld:</p>
+        <pre><code>&#123; name: "Voornaam Achternaam", month: 4, day: 18 &#125;,</code></pre>
+        <p>Gebruik alleen maand en dag, dus geen geboortejaar. Controleer dat de naam hetzelfde gespeld is als op de ledenpagina.</p>
+        <h2>7. Andere teksten en contactgegevens</h2>
+        <p>In <code>src/data/site.ts</code> staan bovenaan ook algemene gegevens zoals de naam, het e-mailadres, telefoonnummer, Instagram-account, huisnaam en adres. Pas alleen de waarde tussen de aanhalingstekens aan. Verander de namen van de velden zelf niet.</p>
+        <p>De langere teksten op de pagina's staan in de bestanden in <code>src/pages</code>. Bijvoorbeeld <code>huis.astro</code> voor de huispagina, <code>contact.astro</code> voor contact en <code>index.astro</code> voor de homepage. Pas daar alleen zichtbare tekst aan als je niet zeker weet wat de code doet.</p>
+        <h2>8. Wat als iets fout gaat?</h2>
+        <ul>
+          <li><strong>De website toont een fout:</strong> kijk of je per ongeluk een aanhalingsteken, komma, accolade of vierkante haak hebt verwijderd.</li>
+          <li><strong>Een foto verschijnt niet:</strong> controleer de bestandsnaam, extensie (.jpg of .png), hoofdletters en het pad dat met <code>/images/leden/</code> begint.</li>
+          <li><strong>Je ziet je wijziging nog niet:</strong> wacht even, ververs de pagina en controleer of je wijziging is opgeslagen. De publicatie kan even duren.</li>
+          <li><strong>Je weet niet wat je moet aanpassen:</strong> verander niet meerdere bestanden tegelijk. Vraag iemand met website-ervaring om mee te kijken.</li>
+        </ul>
+        <p>De website kan lokaal worden gecontroleerd met <code>npm run check</code>, maar daarvoor is een ontwikkelomgeving nodig. Als je alleen via GitHub werkt, laat die controle dan uitvoeren door iemand die met de website kan bouwen.</p>
+        <h2>9. Kleine checklist vóór je klaar bent</h2>
+        <ul>
+          <li>Staan naam en lichting goed gespeld?</li>
+          <li>Werkt het fotopad en is de foto scherp genoeg?</li>
+          <li>Heb je geen bestaande leden of gegevens per ongeluk verwijderd?</li>
+          <li>Heb je de wijziging opgeslagen met een duidelijke omschrijving?</li>
+          <li>Heb je de live website gecontroleerd op desktop én telefoon?</li>
+        </ul>
+        <div class="panel" style="margin-top: 2rem;">
+          <h2 style="font-size: 1.8rem; margin-top: 0;">Handige bestanden</h2>
+          <ul>
+            <li><a href="https://github.com/hermanskledar/dbs-website/blob/main/src/data/site.ts" target="_blank" rel="noopener noreferrer">Leden, bestuur, verjaardagen en algemene gegevens</a></li>
+            <li><a href="https://github.com/hermanskledar/dbs-website/tree/main/public/images/leden" target="_blank" rel="noopener noreferrer">Map met ledenfoto's</a></li>
+            <li><a href="https://github.com/hermanskledar/dbs-website/tree/main/src/pages" target="_blank" rel="noopener noreferrer">Websitepagina's en teksten</a></li>
+          </ul>
+        </div>
+        <p style="margin-top: 2rem;"><a class="btn btn-navy" href="/">Terug naar de website</a></p>
+      </div>
+    </div>
+  </section>
+  <style>
+    .prose h2 { margin-top: 2.2rem; }
+    .prose li { margin: 0.35rem 0; }
+    .prose pre { overflow-x: auto; padding: 1rem; background: #f1f5f8; border: 1px solid var(--line); font-size: 0.9rem; }
+    .prose code { overflow-wrap: anywhere; }
+    .prose .panel h2 { margin-top: 0; }
+  </style>
+</Base>

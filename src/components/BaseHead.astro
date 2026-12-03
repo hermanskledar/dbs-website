@@ -6,9 +6,10 @@ interface Props {
 	title: string;
 	description: string;
 	image?: string;
+	noIndex?: boolean;
 }
 
-const { title, description, image = "/images/hero.jpg" } = Astro.props;
+const { title, description, image = "/images/hero.jpg", noIndex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(image, Astro.site);
 const fullTitle = title === SITE_TITLE ? `${title} — Numerus Stultorum Infinitus Est` : `${title} — ${SITE_TITLE}`;
@@ -22,6 +23,7 @@ const fullTitle = title === SITE_TITLE ? `${title} — Numerus Stultorum Infinit
 <link rel="canonical" href={canonicalURL} />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
+{noIndex && <meta name="robots" content="noindex, nofollow" />}
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
